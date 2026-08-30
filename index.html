@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<title>Carta - Cream&amp;Cream</title>
-
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Carta · Cream&amp;Cream</title>
+<meta name="description" content="Carta de Cream&amp;Cream · Café de especialidad y pastelería de elaboración propia · Las Heras 394, Monte Grande" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet" />
@@ -14,359 +14,90 @@
   a { color: inherit; text-decoration: none; }
   a:hover { color: #5a7a71; }
   ::selection { background: #5a7a71; color: #fff; }
-  .cc-nav::-webkit-scrollbar { display: none; }
-  .cc-nav { scrollbar-width: none; }
-  .cc-track::-webkit-scrollbar { display: none; }
-  .cc-track { scrollbar-width: none; }
+  .cc-nav::-webkit-scrollbar, .cc-track::-webkit-scrollbar { display: none; }
+  .cc-nav, .cc-track { scrollbar-width: none; }
   html { scroll-behavior: smooth; }
   section[id] { scroll-margin-top: 64px; }
-</style>
-
-<style>
-  .cc-track { scroll-behavior: smooth; }
+  .cc-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
+  .cc-slide { flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden; }
+  .cc-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cc-dots { display: flex; gap: 7px; justify-content: center; margin-top: 14px; }
+  .cc-dots i { width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .22; transition: all .3s; }
+  .cc-dots i.on { opacity: .85; width: 16px; border-radius: 3px; }
+  .cc-row { display: flex; align-items: baseline; gap: 10px; }
+  .cc-name { font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase; }
+  .cc-name.b { font-weight: 400; }
+  .cc-lead { flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px); }
+  .cc-price { font-size: 13.5px; font-weight: 400; color: #5a7a71; }
+  .cc-desc { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 14px; color: #7d7a72; margin-top: 3px; }
+  .cc-group { display: flex; flex-direction: column; gap: 15px; }
+  .cc-sep { height: 1px; background: #eceae4; margin: 26px 0; }
+  .cc-h { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+  .cc-h h2 { margin: 0; font-size: 15px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase; }
+  .cc-h div { flex: 1; height: 1px; background: #ddd9d1; }
 </style>
 </head>
 <body>
-
-<div style="--accent: #5a7a71; --price-display: block; background: #f7f6f3; max-width: 560px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 60px rgba(0,0,0,.07); font-family: Jost, system-ui, sans-serif; color: #171714;">
+<div style="background: #f7f6f3; max-width: 560px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 60px rgba(0,0,0,.07); font-family: Jost, system-ui, sans-serif; color: #171714;">
 
   <div style="background: #0d0d0d; padding: 54px 28px 44px; text-align: center;">
     <img src="img/logo.png" alt="Cream&amp;Cream" style="width: 190px; max-width: 62%; height: auto; display: block; margin: 0 auto 30px;" />
     <div style="font-size: 11px; font-weight: 300; letter-spacing: .42em; text-transform: uppercase; color: #f2f0ec;">Nuestra Cafetería</div>
     <div style="width: 28px; height: 1px; background: rgba(255,255,255,.35); margin: 22px auto;"></div>
-    <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.62);">Café de especialidad · Pastelería de elaboración propia</div>
+    <div data-txt="header-bajada" style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.62);">Café de especialidad · Pastelería de elaboración propia</div>
   </div>
 
   <nav class="cc-nav" style="position: sticky; top: 0; z-index: 20; display: flex; gap: 26px; overflow-x: auto; padding: 16px 28px; background: rgba(247,246,243,.94); backdrop-filter: blur(10px); border-bottom: 1px solid #e2dfd8;">
-    <a href="#cafe" style="font-size: 10.5px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #171714;">Café</a>
-    <a href="#pasteleria" style="font-size: 10.5px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #171714;">Pastelería</a>
-    <a href="#tortas" style="font-size: 10.5px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #171714;">Tortas</a>
-    <a href="#salado" style="font-size: 10.5px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: #171714;">Salado</a>
+    <a href="#cafe" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Café</a>
+    <a href="#pasteleria" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Pastelería</a>
+    <a href="#tortas" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Tortas</a>
+    <a href="#salado" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Salado</a>
   </nav>
 
   <section id="cafe" style="padding: 46px 28px 8px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 30px;">
-      <h2 style="margin: 0; font-size: 15px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase;">Café de especialidad</h2>
-      <div style="flex: 1; height: 1px; background: #ddd9d1;"></div>
-    </div>
-
-    <div style="display: flex; flex-direction: column; gap: 15px;">
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Espresso</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$4.900</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Doppio</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$5.500</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Americano</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$5.600</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Lungo</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$5.700</div>
-      </div>
-    </div>
-
-    <div style="height: 1px; background: #eceae4; margin: 26px 0;"></div>
-
-    <div style="display: flex; flex-direction: column; gap: 15px;">
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Cortado</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.000</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Lágrima chica</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.000</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Flat white</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.700</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Capuccino</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.500</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Capuccino grande</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$7.000</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Latte</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.500</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Latte saborizado</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.800</div>
-      </div>
-    </div>
-
-    <div style="height: 1px; background: #eceae4; margin: 26px 0;"></div>
-
-    <div style="display: flex; flex-direction: column; gap: 15px;">
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Ice latte</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$7.500</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Ice americano</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.500</div>
-      </div>
-    </div>
-
-    <div style="height: 1px; background: #eceae4; margin: 26px 0;"></div>
-
-    <div style="display: flex; flex-direction: column; gap: 20px;">
-      <div>
-        <div style="display: flex; align-items: baseline; gap: 10px;">
-          <div style="font-size: 14px; font-weight: 400; letter-spacing: .09em; text-transform: uppercase;">Affogato</div>
-          <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-          <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$7.700</div>
-        </div>
-        <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 14px; color: #7d7a72; margin-top: 3px;">Doble espresso con helado, sabor a elección</div>
-      </div>
-      <div>
-        <div style="display: flex; align-items: baseline; gap: 10px;">
-          <div style="font-size: 14px; font-weight: 400; letter-spacing: .09em; text-transform: uppercase;">Cream&amp;Coffee</div>
-          <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-          <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$8.000</div>
-        </div>
-        <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 14px; color: #7d7a72; margin-top: 3px;">Caramel · Chocolate · Dulce de leche · Avellana</div>
-      </div>
-    </div>
+    <div class="cc-h"><h2>Café de especialidad</h2><div></div></div>
+    <div data-items="cafe"></div>
   </section>
 
-  <div style="padding: 40px 28px 0;">
-    <div style="position: relative;">
-      <div class="cc-track" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; gap: 0;">
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/cafe-1.jpg" alt="Barra de Cream&amp;Cream" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 62% 42%; display: block;" />
-        </div>
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/cafe-2.jpg" alt="Molienda de café" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 60% 46%; display: block;" />
-        </div>
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/cafe-extraccion.jpg" alt="Extracción de espresso" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 52% 55%; display: block;" />
-        </div>
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/cafe-4.jpg" alt="Latte art" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block;" />
-        </div>
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/cafe-affogato.jpg" alt="Affogato" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block;" />
-        </div>
-      </div>
-      <div style="display: flex; gap: 7px; justify-content: center; margin-top: 14px;">
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .85; transition: all .3s;"></div>
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .22; transition: all .3s;"></div>
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .22; transition: all .3s;"></div>
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .22; transition: all .3s;"></div>
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .22; transition: all .3s;"></div>
-      </div>
-    </div>
+  <div style="padding: 40px 28px 0;"><div style="position: relative;">
+    <div class="cc-track" data-fotos="cafe"></div><div class="cc-dots" data-dots="cafe"></div>
+  </div></div>
+
+  <div style="margin: 40px 28px 0; background: #0d0d0d; color: #f2f0ec; padding: 40px 30px; text-align: center;">
+    <div style="font-size: 10.5px; font-weight: 300; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.55);">Nuestro café</div>
+    <div data-txt="story-titulo" style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.45; margin-top: 20px;">Un buen café empieza mucho antes de llegar a la taza.</div>
+    <div style="width: 24px; height: 1px; background: rgba(255,255,255,.3); margin: 22px auto;"></div>
+    <div data-txt="story-cuerpo" style="font-size: 12.5px; font-weight: 300; line-height: 1.75; letter-spacing: .02em; color: rgba(255,255,255,.7);">Café de especialidad significa granos de origen trazable, cosechados y seleccionados a mano, con puntaje de cata superior a 80 puntos y un tueste desarrollado para resaltar el perfil de cada lote. Desde 2015 trabajamos con Puerto Blest, uno de los tostadores pioneros de Argentina. Molemos en el momento y calibramos la molienda, la dosis y el tiempo de extracción todos los días, para obtener lo mejor de cada taza.</div>
   </div>
 
-  
-    <div style="margin: 40px 28px 0; background: #0d0d0d; color: #f2f0ec; padding: 40px 30px; text-align: center;">
-      <div style="font-size: 10.5px; font-weight: 300; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.55);">Nuestro café</div>
-      <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.45; margin-top: 20px;">Un buen café empieza mucho antes de llegar a la taza.</div>
-      <div style="width: 24px; height: 1px; background: rgba(255,255,255,.3); margin: 22px auto;"></div>
-      <div style="font-size: 12.5px; font-weight: 300; line-height: 1.75; letter-spacing: .02em; color: rgba(255,255,255,.7);">Café de especialidad significa granos de origen trazable, cosechados y seleccionados a mano, con puntaje de cata superior a 80 puntos y un tueste desarrollado para resaltar el perfil de cada lote. Desde 2015 trabajamos con Puerto Blest, uno de los tostadores pioneros de Argentina. Molemos en el momento y calibramos la molienda, la dosis y el tiempo de extracción todos los días, para obtener lo mejor de cada taza.</div>
-    </div>
-  
-
   <section id="pasteleria" style="padding: 46px 28px 8px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 30px;">
-      <h2 style="margin: 0; font-size: 15px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase;">Pastelería</h2>
-      <div style="flex: 1; height: 1px; background: #ddd9d1;"></div>
-    </div>
-
-    <div style="display: flex; flex-direction: column; gap: 15px;">
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Muffins</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.000</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Alfajor pistacho</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$5.500</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Alfajor de nuez</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$5.000</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Medialunas</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$1.700</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Cookies</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.000</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Porción de budín</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.500</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Tarta de manzana</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$6.000</div>
-      </div>
-      <div>
-        <div style="display: flex; align-items: baseline; gap: 10px;">
-          <div style="font-size: 14px; font-weight: 400; letter-spacing: .09em; text-transform: uppercase;">Cuadrado de brownie</div>
-          <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-          <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$7.000</div>
-        </div>
-        <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 4px;">
-          <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 14px; color: #7d7a72;">con helado, sabor a elección</div>
-          <div style="flex: 1;"></div>
-          <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$9.500</div>
-        </div>
-      </div>
-    </div>
+    <div class="cc-h"><h2>Pastelería</h2><div></div></div>
+    <div data-items="pasteleria"></div>
   </section>
 
   <section id="tortas" style="padding: 40px 28px 8px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 8px;">
-      <h2 style="margin: 0; font-size: 15px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase;">Tortas</h2>
-      <div style="flex: 1; height: 1px; background: #ddd9d1;"></div>
-    </div>
-    <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 14px; color: #7d7a72; margin-bottom: 26px;">Consultar disponibilidad</div>
-
-    <div style="display: flex; flex-direction: column; gap: 15px;">
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Cheesecake frutos rojos</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$9.000</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Torta chocolate</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$8.500</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Key lime pie</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$8.500</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Carrot cake</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$8.500</div>
-      </div>
-    </div>
+    <div class="cc-h" style="margin-bottom: 8px;"><h2>Tortas</h2><div></div></div>
+    <div data-txt="tortas-nota" class="cc-desc" style="margin: 0 0 26px;">Consultar disponibilidad</div>
+    <div data-items="tortas"></div>
   </section>
 
-  <div style="padding: 40px 28px 0;">
-    <div style="position: relative;">
-      <div class="cc-track" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/dulce-1.jpg" alt="Vitrina de pastelería" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; display: block;" />
-        </div>
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/torta-carrot.jpg" alt="Carrot cake" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block;" />
-        </div>
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/torta-choco.jpg" alt="Torta chocolate" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block;" />
-        </div>
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/dulce-3.jpg" alt="Lemon pie y café" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 52% 62%; display: block;" />
-        </div>
-      </div>
-      <div style="display: flex; gap: 7px; justify-content: center; margin-top: 14px;">
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .85; transition: all .3s;"></div>
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .22; transition: all .3s;"></div>
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .22; transition: all .3s;"></div>
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .22; transition: all .3s;"></div>
-      </div>
-    </div>
-  </div>
+  <div style="padding: 40px 28px 0;"><div style="position: relative;">
+    <div class="cc-track" data-fotos="dulce"></div><div class="cc-dots" data-dots="dulce"></div>
+  </div></div>
 
   <section id="salado" style="padding: 46px 28px 8px;">
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 30px;">
-      <h2 style="margin: 0; font-size: 15px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase;">Salado</h2>
-      <div style="flex: 1; height: 1px; background: #ddd9d1;"></div>
-    </div>
-
-    <div style="display: flex; flex-direction: column; gap: 20px;">
-      <div>
-        <div style="display: flex; align-items: baseline; gap: 10px;">
-          <div style="font-size: 14px; font-weight: 400; letter-spacing: .09em; text-transform: uppercase;">Árabe</div>
-          <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-          <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$8.000</div>
-        </div>
-        <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 14px; color: #7d7a72; margin-top: 3px;">Jamón y queso o queso y tomate cherry</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Medialuna jamón y queso</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$7.500</div>
-      </div>
-      <div>
-        <div style="display: flex; align-items: baseline; gap: 10px;">
-          <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Tostadas</div>
-          <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-          <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$7.500</div>
-        </div>
-        <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 14px; color: #7d7a72; margin-top: 3px;">Con manteca o queso y dulce</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Scon de queso</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$4.500</div>
-      </div>
-      <div style="display: flex; align-items: baseline; gap: 10px;">
-        <div style="font-size: 14px; font-weight: 300; letter-spacing: .09em; text-transform: uppercase;">Chipa</div>
-        <div style="flex: 1; border-bottom: 1px dotted #cdc9c0; transform: translateY(-3px);"></div>
-        <div style="display: var(--price-display); font-size: 13.5px; font-weight: 400; color: var(--accent);">$4.500</div>
-      </div>
-    </div>
+    <div class="cc-h"><h2>Salado</h2><div></div></div>
+    <div data-items="salado"></div>
   </section>
 
-  <div style="padding: 40px 28px 0;">
-    <div style="position: relative;">
-      <div class="cc-track" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/salado-1.jpg" alt="Croissant, latte y scon" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block;" />
-        </div>
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/salado-2.jpg" alt="Sandwich tostado" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 12% 58%; transform: scale(1.35); display: block;" />
-        </div>
-        <div style="flex: 0 0 100%; scroll-snap-align: start; height: 420px; overflow: hidden;">
-          <img src="img/salado-3.jpg" alt="Mesa servida con croissant y café" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block;" />
-        </div>
-      </div>
-      <div style="display: flex; gap: 7px; justify-content: center; margin-top: 14px;">
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .85; transition: all .3s;"></div>
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .22; transition: all .3s;"></div>
-        <div style="width: 5px; height: 5px; border-radius: 50%; background: #171714; opacity: .22; transition: all .3s;"></div>
-      </div>
-    </div>
-  </div>
+  <div style="padding: 40px 28px 0;"><div style="position: relative;">
+    <div class="cc-track" data-fotos="salado"></div><div class="cc-dots" data-dots="salado"></div>
+  </div></div>
 
   <footer style="margin-top: 54px; background: #0d0d0d; color: #f2f0ec; padding: 46px 28px 40px; text-align: center;">
     <img src="img/logo-cremas-trim.png" alt="Cream&amp;Cream · Cremas Artesanales" style="width: 180px; max-width: 56%; height: auto; display: block; margin: 0 auto;" />
     <div style="width: 24px; height: 1px; background: rgba(255,255,255,.3); margin: 22px auto;"></div>
-    <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16px; color: rgba(255,255,255,.75);">Las Heras 394 · Monte Grande</div>
+    <div data-txt="footer-direccion" style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 16px; color: rgba(255,255,255,.75);">Las Heras 394 · Monte Grande</div>
     <div style="display: flex; justify-content: center; gap: 20px; margin-top: 26px;">
       <a href="https://instagram.com/creamandcream_" target="_blank" rel="noopener" style="font-size: 10.5px; font-weight: 300; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.75); border-bottom: 1px solid rgba(255,255,255,.25); padding-bottom: 3px;">@creamandcream_</a>
     </div>
@@ -375,32 +106,204 @@
 </div>
 
 <script>
-document.querySelectorAll('.cc-track').forEach(track => {
-  const dots = track.parentElement.querySelector('div[style*="justify-content: center"]');
-  if (!dots) return;
-  const paint = () => {
-    const i = Math.round(track.scrollLeft / track.offsetWidth);
-    [...dots.children].forEach((d, n) => {
-      d.style.opacity = n === i ? '.85' : '.22';
-      d.style.width = n === i ? '16px' : '5px';
-      d.style.borderRadius = n === i ? '3px' : '50%';
+/* ─── Pegá acá la URL de la planilla publicada como CSV. Vacío = usa los datos de abajo. ─── */
+var SHEET_CSV = "https://docs.google.com/spreadsheets/d/11jQVKLcYtg2Wm54K4e-3pRHAbcc8N0ic7OYha_RYIVg/gviz/tq?tqx=out:csv";
+
+/* ─── Encuadre de cada foto: "posición-x posición-y | zoom". Vive acá, no en la planilla. ─── */
+var ENCUADRES = {
+  "img/cafe-1.jpg": "62% 42%",
+  "img/cafe-2.jpg": "60% 46%",
+  "img/cafe-extraccion.jpg": "52% 55%",
+  "img/cafe-4.jpg": "50% 62%",
+  "img/cafe-affogato.jpg": "50% 60%",
+  "img/dulce-1.jpg": "50% 62%",
+  "img/torta-carrot.jpg": "50% 50%",
+  "img/torta-choco.jpg": "50% 55%",
+  "img/dulce-3.jpg": "52% 62%",
+  "img/salado-1.jpg": "50% 30%",
+  "img/salado-2.jpg": "12% 58% | 1.35",
+  "img/salado-3.jpg": "50% 55%"
+};
+
+/* ─── Respaldo: se muestra al instante y si la planilla falla ─── */
+var CARTA = [
+["cafe","1","Espresso","","4900","si"],
+["cafe","1","Doppio","","5500","si"],
+["cafe","1","Americano","","5600","si"],
+["cafe","1","Lungo","","5700","si"],
+["cafe","2","Cortado","","6000","si"],
+["cafe","2","Lágrima chica","","6000","si"],
+["cafe","2","Flat white","","6700","si"],
+["cafe","2","Capuccino","","6500","si"],
+["cafe","2","Capuccino grande","","7000","si"],
+["cafe","2","Latte","","6500","si"],
+["cafe","2","Latte saborizado","","6800","si"],
+["cafe","3","Ice latte","","7500","si"],
+["cafe","3","Ice americano","","6500","si"],
+["cafe","4","Affogato","Doble espresso con helado, sabor a elección","7700","si"],
+["cafe","4","Cream&Coffee","Caramel · Chocolate · Dulce de leche · Avellana","8000","si"],
+["pasteleria","1","Muffins","","6000","si"],
+["pasteleria","1","Alfajor pistacho","","5500","si"],
+["pasteleria","1","Alfajor de nuez","","5000","si"],
+["pasteleria","1","Medialunas","","1700","si"],
+["pasteleria","1","Cookies","","6000","si"],
+["pasteleria","1","Porción de budín","","6500","si"],
+["pasteleria","1","Tarta de manzana","","6000","si"],
+["pasteleria","1","Cuadrado de brownie","","7000","si"],
+["pasteleria","1","Brownie con helado","sabor a elección","9500","si"],
+["tortas","1","Cheesecake frutos rojos","","9000","si"],
+["tortas","1","Torta chocolate","","8500","si"],
+["tortas","1","Key lime pie","","8500","si"],
+["tortas","1","Carrot cake","","8500","si"],
+["salado","1","Árabe","Jamón y queso o queso y tomate cherry","8000","si"],
+["salado","1","Medialuna jamón y queso","","7500","si"],
+["salado","1","Tostadas","Con manteca o queso y dulce","7500","si"],
+["salado","1","Scon de queso","","4500","si"],
+["salado","1","Chipa","","4500","si"],
+["fotos-cafe","","img/cafe-1.jpg","Barra de Cream&Cream","","si"],
+["fotos-cafe","","img/cafe-2.jpg","Molienda de café","","si"],
+["fotos-cafe","","img/cafe-extraccion.jpg","Extracción de espresso","","si"],
+["fotos-cafe","","img/cafe-4.jpg","Latte art","","si"],
+["fotos-cafe","","img/cafe-affogato.jpg","Affogato","","si"],
+["fotos-dulce","","img/dulce-1.jpg","Vitrina de pastelería","","si"],
+["fotos-dulce","","img/torta-carrot.jpg","Carrot cake","","si"],
+["fotos-dulce","","img/torta-choco.jpg","Torta chocolate","","si"],
+["fotos-dulce","","img/dulce-3.jpg","Lemon pie y café","","si"],
+["fotos-salado","","img/salado-1.jpg","Croissant, latte y scon","","si"],
+["fotos-salado","","img/salado-2.jpg","Sandwich tostado","","si"],
+["fotos-salado","","img/salado-3.jpg","Mesa servida con croissant y café","","si"]
+];
+
+(function () {
+  var esc = function (s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
+
+  function visible(v) {
+    var s = String(v == null ? "si" : v).trim().toLowerCase();
+    return !(s === "no" || s === "false" || s === "0" || s === "oculto");
+  }
+
+  function precio(v) {
+    var s = String(v == null ? "" : v).trim();
+    if (!s) return "";
+    if (/^[\d.,\s]+$/.test(s)) {
+      var n = parseInt(s.replace(/[^\d]/g, ""), 10);
+      if (!isNaN(n)) return "$" + n.toLocaleString("es-AR");
+    }
+    return s;
+  }
+
+  function rowHTML(name, desc, price) {
+    var strong = desc ? " b" : "";
+    var h = '<div class="cc-row"><div class="cc-name' + strong + '">' + esc(name) + '</div>' +
+            '<div class="cc-lead"></div>' +
+            (price ? '<div class="cc-price">' + esc(price) + "</div>" : "") + "</div>";
+    if (!desc) return h;
+    return "<div>" + h + '<div class="cc-desc">' + esc(desc) + "</div></div>";
+  }
+
+  function renderItems(rows) {
+    document.querySelectorAll("[data-items]").forEach(function (host) {
+      var sec = host.getAttribute("data-items");
+      var mine = rows.filter(function (r) { return String(r[0]).trim().toLowerCase() === sec && visible(r[5]); });
+      var groups = [], seen = {};
+      mine.forEach(function (r) {
+        var g = String(r[1] || "1").trim();
+        if (!seen[g]) { seen[g] = []; groups.push(g); }
+        seen[g].push(r);
+      });
+      host.innerHTML = groups.map(function (g) {
+        return '<div class="cc-group">' + seen[g].map(function (r) {
+          return rowHTML(r[2], String(r[3] || "").trim(), precio(r[4]));
+        }).join("") + "</div>";
+      }).join('<div class="cc-sep"></div>');
     });
-  };
-  track.addEventListener('scroll', paint, { passive: true });
-  paint();
-  let timer;
-  const advance = () => {
-    const n = track.children.length;
-    const i = (Math.round(track.scrollLeft / track.offsetWidth) + 1) % n;
-    track.scrollTo({ left: track.offsetWidth * i, behavior: 'smooth' });
-  };
-  const start = () => { timer = setInterval(advance, 5000); };
-  const stop = () => clearInterval(timer);
-  start();
-  track.addEventListener('pointerdown', stop);
-  track.addEventListener('mouseenter', stop);
-  track.addEventListener('mouseleave', start);
-});
+  }
+
+  function renderFotos(rows) {
+    document.querySelectorAll("[data-fotos]").forEach(function (track) {
+      var key = "fotos-" + track.getAttribute("data-fotos");
+      var mine = rows.filter(function (r) { return String(r[0]).trim().toLowerCase() === key && visible(r[5]) && String(r[2]).trim(); });
+      track.innerHTML = mine.map(function (r) {
+        var src = String(r[2]).trim();
+        var enc = String(r[6] || "").trim() || ENCUADRES[src] || "50% 50%";
+        var parts = enc.split("|");
+        var pos = (parts[0] || "50% 50%").trim();
+        var scale = parts[1] ? " transform: scale(" + parseFloat(parts[1]) + ");" : "";
+        return '<div class="cc-slide"><img src="' + esc(src) + '" alt="' + esc(r[3]) +
+               '" loading="lazy" style="object-position: ' + esc(pos) + ";" + scale + '" /></div>';
+      }).join("");
+      var dots = document.querySelector('[data-dots="' + track.getAttribute("data-fotos") + '"]');
+      if (dots) dots.innerHTML = mine.map(function (_, i) { return "<i" + (i ? "" : ' class="on"') + "></i>"; }).join("");
+    });
+  }
+
+  function renderTextos(rows) {
+    rows.forEach(function (r) {
+      if (String(r[0]).trim().toLowerCase() !== "texto") return;
+      var el = document.querySelector('[data-txt="' + String(r[2]).trim() + '"]');
+      if (el && String(r[3] || "").trim()) el.textContent = String(r[3]).trim();
+    });
+  }
+
+  var wired = new WeakSet();
+  function wireCarousels() {
+    document.querySelectorAll(".cc-track").forEach(function (track) {
+      var dots = document.querySelector('[data-dots="' + track.getAttribute("data-fotos") + '"]');
+      if (!dots || wired.has(track)) return;
+      wired.add(track);
+      var paint = function () {
+        var i = Math.round(track.scrollLeft / track.offsetWidth);
+        [].forEach.call(dots.children, function (d, n) { d.className = n === i ? "on" : ""; });
+      };
+      track.addEventListener("scroll", paint, { passive: true });
+      var timer, advance = function () {
+        var n = track.children.length; if (n < 2) return;
+        var i = (Math.round(track.scrollLeft / track.offsetWidth) + 1) % n;
+        track.scrollTo({ left: track.offsetWidth * i, behavior: "smooth" });
+      };
+      var start = function () { clearInterval(timer); timer = setInterval(advance, 5000); };
+      var stop = function () { clearInterval(timer); };
+      start();
+      track.addEventListener("pointerdown", stop);
+      track.addEventListener("mouseenter", stop);
+      track.addEventListener("mouseleave", start);
+    });
+  }
+
+  function paint(rows) {
+    renderItems(rows); renderFotos(rows); renderTextos(rows); wireCarousels();
+  }
+
+  paint(CARTA);
+
+  function parseCSV(text) {
+    var rows = [], row = [], f = "", q = false, i = 0;
+    while (i < text.length) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; }
+        else f += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(f); f = ""; }
+      else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+      else if (c !== "\r") f += c;
+      i++;
+    }
+    row.push(f); rows.push(row);
+    return rows.filter(function (r) { return r.join("").trim() !== ""; });
+  }
+
+  if (SHEET_CSV) {
+    fetch(SHEET_CSV, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (t) {
+        var rows = parseCSV(t);
+        if (rows.length && /secci/i.test(rows[0][0] || "")) rows.shift();
+        if (rows.length > 3) paint(rows);
+      })
+      .catch(function () { /* se queda con el respaldo */ });
+  }
+})();
 </script>
 </body>
 </html>
