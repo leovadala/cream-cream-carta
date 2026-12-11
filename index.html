@@ -356,15 +356,27 @@ var CARTA = [
     return rows.filter(function (r) { return r.join("").trim() !== ""; });
   }
 
-  if (SHEET_CSV) {
-    fetch(SHEET_CSV, { cache: "no-store" })
+  // Pestaña 1 = carta de siempre. Pestaña "Popup" = filas popup-… del evento.
+  // Si la pestaña Popup no existe, gviz devuelve la primera: por eso solo se
+  // toman filas cuya sección empiece con "popup-".
+  function load(url) {
+    return fetch(url, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw 0; return r.text(); })
       .then(function (t) {
         var rows = parseCSV(t);
         if (rows.length && /secci/i.test(rows[0][0] || "")) rows.shift();
-        if (rows.length > 3) paint(rows);
+        return rows;
       })
-      .catch(function () { /* se queda con el respaldo */ });
+      .catch(function () { return null; });
+  }
+
+  if (SHEET_CSV) {
+    Promise.all([load(SHEET_CSV), load(SHEET_CSV + "&sheet=Popup")]).then(function (res) {
+      var main = res[0] && res[0].length > 3 ? res[0] : CARTA;
+      var popup = (res[1] || []).filter(function (r) { return /^popup-/.test(String(r[0]).trim().toLowerCase()); });
+      if (main === CARTA && !popup.length) return; // se queda con el respaldo
+      paint(main.concat(popup));
+    });
   }
 })();
 </script>
