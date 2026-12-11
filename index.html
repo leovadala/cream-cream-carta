@@ -31,10 +31,14 @@
   .cc-price { font-size: 13.5px; font-weight: 400; color: #5a7a71; }
   .cc-desc { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 14px; color: #7d7a72; margin-top: 3px; }
   .cc-group { display: flex; flex-direction: column; gap: 15px; }
+  .cc-sub { font-size: 10.5px; font-weight: 400; letter-spacing: .24em; text-transform: uppercase; color: #9a968c; margin-bottom: -3px; }
   .cc-sep { height: 1px; background: #eceae4; margin: 26px 0; }
   .cc-h { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
   .cc-h h2 { margin: 0; font-size: 15px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase; }
   .cc-h div { flex: 1; height: 1px; background: #ddd9d1; }
+  [data-popup-only][hidden] { display: none !important; }
+  .cc-popup-tab { display: inline-flex; align-items: center; gap: 7px; }
+  .cc-popup-tab::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #5a7a71; }
 </style>
 </head>
 <body>
@@ -48,11 +52,38 @@
   </div>
 
   <nav class="cc-nav" style="position: sticky; top: 0; z-index: 20; display: flex; gap: 26px; overflow-x: auto; padding: 16px 28px; background: rgba(247,246,243,.94); backdrop-filter: blur(10px); border-bottom: 1px solid #e2dfd8;">
+    <a href="#popup" data-popup-only hidden class="cc-popup-tab" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; font-weight: 500;">PopUp</a>
     <a href="#cafe" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Café</a>
     <a href="#pasteleria" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Pastelería</a>
     <a href="#tortas" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Tortas</a>
     <a href="#salado" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Salado</a>
   </nav>
+
+  <!-- PopUp: se muestra solo si en la planilla hay filas visibles con seccion
+       popup-platitos, popup-postres o popup-bebidas (cada bloque se oculta si está vacío).
+       Textos editables con filas "texto": popup-etiqueta, popup-titulo, popup-bajada. -->
+  <section id="popup" data-popup-only hidden style="padding: 40px 28px 8px;">
+    <div style="background: #0d0d0d; color: #f2f0ec; padding: 38px 28px 36px; text-align: center; margin-bottom: 40px;">
+      <div style="font-size: 10.5px; font-weight: 300; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.55);">Viernes 11 de diciembre</div>
+      <div style="font-size: 10.5px; font-weight: 300; letter-spacing: .32em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-top: 8px;">Desde las 18 hs</div>
+      <div style="font-size: 30px; line-height: 1.2; margin-top: 22px; font-weight: 300; letter-spacing: .01em;"><em style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 36px; font-weight: 400;">Malevo</em> en casa</div>
+      <div style="width: 24px; height: 1px; background: rgba(255,255,255,.3); margin: 20px auto;"></div>
+      <div style="font-size: 12.5px; font-weight: 300; line-height: 1.9; letter-spacing: .02em; color: rgba(255,255,255,.7);">Pastelería · Café de especialidad<br>Platitos salados · Postres · Bebidas y más</div>
+      <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 17px; margin-top: 14px; color: rgba(255,255,255,.88);">Para disfrutar y despedir el año.</div>
+    </div>
+    <div data-popup-block="popup-platitos" style="margin-bottom: 44px;">
+      <div class="cc-h"><h2>Salado</h2><div></div></div>
+      <div data-items="popup-platitos"></div>
+    </div>
+    <div data-popup-block="popup-postres" style="margin-bottom: 44px;">
+      <div class="cc-h"><h2>Dulce</h2><div></div></div>
+      <div data-items="popup-postres"></div>
+    </div>
+    <div data-popup-block="popup-bebidas" style="margin-bottom: 44px;">
+      <div class="cc-h"><h2>Bebidas</h2><div></div></div>
+      <div data-items="popup-bebidas"></div>
+    </div>
+  </section>
 
   <section id="cafe" style="padding: 46px 28px 8px;">
     <div class="cc-h"><h2>Café de especialidad</h2><div></div></div>
@@ -212,7 +243,7 @@ var CARTA = [
         seen[g].push(r);
       });
       host.innerHTML = groups.map(function (g) {
-        return '<div class="cc-group">' + seen[g].map(function (r) {
+        return '<div class="cc-group">' + (/^\d*$/.test(g) ? "" : '<div class="cc-sub">' + esc(g) + "</div>") + seen[g].map(function (r) {
           return rowHTML(r[2], String(r[3] || "").trim(), precio(r[4]));
         }).join("") + "</div>";
       }).join('<div class="cc-sep"></div>');
@@ -270,8 +301,40 @@ var CARTA = [
     });
   }
 
+  function hasRows(rows, sec) {
+    return rows.some(function (r) { return String(r[0]).trim().toLowerCase() === sec && visible(r[5]) && String(r[2] || "").trim(); });
+  }
+
+  // El QR apunta a .../#popup. La sección aparece recién cuando llega la
+  // planilla, así que el salto al ancla se hace a mano una sola vez.
+  var jumped = false;
+  function togglePopup(rows) {
+    var on = false;
+    document.querySelectorAll("[data-popup-block]").forEach(function (el) {
+      var has = hasRows(rows, el.getAttribute("data-popup-block"));
+      el.hidden = !has;
+      on = on || has;
+    });
+    document.querySelectorAll("[data-popup-only]").forEach(function (el) { el.hidden = !on; });
+    if (on && !jumped && location.hash === "#popup") {
+      jumped = true;
+      var sec = document.getElementById("popup");
+      if (sec) sec.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+  }
+
+  // Menú del popup de hoy. Se usa si la planilla no tiene filas "popup-…"
+  // y deja de mostrarse solo el sábado 12 a las 6 (hora Argentina).
+  var POPUP = [["popup-platitos","1","Croissant de lomito y muzza","Opción veggie con muzza y pesto.","11500","si"],["popup-platitos","1","Sándwich de chipá de lomito y muzza","Opción veggie con muzza y pesto.","10500","si"],["popup-platitos","1","Platito de hummus","Con pan tostado.","8500","si"],["popup-platitos","1","Medialuna XL de vitel toné","Masa madre, 100% manteca, rellena de peceto a vitel toné.","14500","si"],["popup-platitos","1","Sándwich de pastrón","Danesa, queso crema a la mostaza, rúcula, pastrón y relish de pepino.","15500","si"],["popup-platitos","1","Pita de falafel","Pan pita, falafel, lechuga, cherrys confitados, pickles de cebolla morada y aderezo de yogur, pepino y menta.","14500","si"],["popup-platitos","1","Burrata","Mix de verdes, cherrys confitados, pesto, jamón crudo y reducción de aceto.","18000","si"],["popup-platitos","1","Ensalada César","Lechuga, pollo, queso, aderezo César y croutons.","16000","si"],["popup-platitos","1","Croi de crudo y pesto","Rúcula, jamón crudo, cherrys, pesto y queso. Opción veggie sin crudo.","14500","si"],["popup-postres","1","NY Cookie","Con helado y salted caramel.","10500","si"],["popup-postres","1","French toast de panettone","Con helado y praliné.","13500","si"],["popup-postres","1","Tiramisú Croix","Danesa, crema helada de tiramisú y coffee caramel.","13000","si"],["popup-postres","1","Conito Croi","Bocha de helado en cono de croissant.","9000","si"],["popup-bebidas","Con alcohol","Gin tonic","","10500","si"],["popup-bebidas","Con alcohol","Vermú","","8500","si"],["popup-bebidas","Sin alcohol","Coca Cola","","4500","si"],["popup-bebidas","Sin alcohol","Agua con gas","","4000","si"],["popup-bebidas","Sin alcohol","Agua sin gas","","4000","si"],["popup-bebidas","Sin alcohol","Limonada","","6000","si"]];
+  var POPUP_HASTA = Date.parse("2026-12-12T06:00:00-03:00");
+  function withPopup(rows) {
+    var has = rows.some(function (r) { return /^popup-/.test(String(r[0]).trim().toLowerCase()); });
+    return has || Date.now() >= POPUP_HASTA ? rows : rows.concat(POPUP);
+  }
+
   function paint(rows) {
-    renderItems(rows); renderFotos(rows); renderTextos(rows); wireCarousels();
+    rows = withPopup(rows);
+    renderItems(rows); renderFotos(rows); renderTextos(rows); togglePopup(rows); wireCarousels();
   }
 
   paint(CARTA);
