@@ -57,6 +57,7 @@
     <a href="#pasteleria" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Pastelería</a>
     <a href="#tortas" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Tortas</a>
     <a href="#salado" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Salado</a>
+    <a href="#bebidas" data-show-if="bebidas" style="font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;">Bebidas</a>
   </nav>
 
   <!-- PopUp: se muestra solo si en la planilla hay filas visibles con seccion
@@ -125,6 +126,11 @@
     <div class="cc-track" data-fotos="salado"></div><div class="cc-dots" data-dots="salado"></div>
   </div></div>
 
+  <section id="bebidas" data-show-if="bebidas" style="padding: 46px 28px 8px;">
+    <div class="cc-h"><h2>Bebidas</h2><div></div></div>
+    <div data-items="bebidas"></div>
+  </section>
+
   <footer style="margin-top: 54px; background: #0d0d0d; color: #f2f0ec; padding: 46px 28px 40px; text-align: center;">
     <img src="img/logo-cremas-trim.png" alt="Cream&amp;Cream · Cremas Artesanales" style="width: 180px; max-width: 56%; height: auto; display: block; margin: 0 auto;" />
     <div style="width: 24px; height: 1px; background: rgba(255,255,255,.3); margin: 22px auto;"></div>
@@ -191,6 +197,10 @@ var CARTA = [
 ["salado","1","Tostadas","Con manteca o queso y dulce","7500","si"],
 ["salado","1","Scon de queso","","4500","si"],
 ["salado","1","Chipa","","4500","si"],
+["bebidas","1","Agua con gas","","4000","si"],
+["bebidas","1","Agua sin gas","","4000","si"],
+["bebidas","1","Limonada fresca","Se sirve en botellita.","9000","si"],
+["bebidas","1","Exprimido de naranja","Se sirve en botellita.","9000","si"],
 ["fotos-cafe","","img/cafe-1.jpg","Barra de Cream&Cream","","si"],
 ["fotos-cafe","","img/cafe-2.jpg","Molienda de café","","si"],
 ["fotos-cafe","","img/cafe-extraccion.jpg","Extracción de espresso","","si"],
@@ -316,6 +326,7 @@ var CARTA = [
       on = on || has;
     });
     document.querySelectorAll("[data-popup-only]").forEach(function (el) { el.hidden = !on; });
+    document.querySelectorAll("[data-show-if]").forEach(function (el) { el.hidden = !hasRows(rows, el.getAttribute("data-show-if")); });
     if (on && !jumped && location.hash === "#popup") {
       jumped = true;
       var sec = document.getElementById("popup");
